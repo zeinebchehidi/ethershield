@@ -9,20 +9,14 @@ contract SignatureReplayVault {
         signer = _signer;
     }
 
-    function withdrawWithSignature(
-        address payable to,
-        uint256 amount,
-        bytes calldata signature
-    ) external {
+    function withdrawWithSignature(address payable to, uint256 amount, bytes calldata signature) external {
         // Le message signe ne contient que (to, amount) : FAILLE
         bytes32 hash = keccak256(abi.encodePacked(to, amount));
-        bytes32 ethHash = keccak256(
-            abi.encodePacked("\x19Ethereum Signed Message:\n32", hash)
-        );
+        bytes32 ethHash = keccak256(abi.encodePacked("\x19Ethereum Signed Message:\n32", hash));
 
         require(_recover(ethHash, signature) == signer, "bad signature");
 
-        (bool ok, ) = to.call{value: amount}("");
+        (bool ok,) = to.call{value: amount}("");
         require(ok, "transfer failed");
     }
 
