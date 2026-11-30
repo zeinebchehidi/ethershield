@@ -20,16 +20,12 @@ contract SignatureReplayFixedTest is Test {
     }
 
     // Construit la signature EIP-712 pour un vault donne
-    function _digest(
-        SignatureReplayVaultFixed v,
-        address to,
-        uint256 amount,
-        uint256 nonce,
-        uint256 deadline
-    ) internal view returns (bytes32) {
-        bytes32 structHash = keccak256(
-            abi.encode(WITHDRAW_TYPEHASH, to, amount, nonce, deadline)
-        );
+    function _digest(SignatureReplayVaultFixed v, address to, uint256 amount, uint256 nonce, uint256 deadline)
+        internal
+        view
+        returns (bytes32)
+    {
+        bytes32 structHash = keccak256(abi.encode(WITHDRAW_TYPEHASH, to, amount, nonce, deadline));
         bytes32 domainSeparator = keccak256(
             abi.encode(
                 keccak256("EIP712Domain(string name,string version,uint256 chainId,address verifyingContract)"),
