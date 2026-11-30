@@ -7,7 +7,7 @@ import {VulnerableReward} from "../src/vulnerable/VulnerableReward.sol";
 contract FrontRunningTest is Test {
     VulnerableReward reward;
 
-    address alice = makeAddr("alice");     // la gagnante légitime
+    address alice = makeAddr("alice"); // la gagnante légitime
     address mallory = makeAddr("mallory"); // l'attaquante
 
     string constant ANSWER = "ethershield";
@@ -37,6 +37,6 @@ contract FrontRunningTest is Test {
         reward.claim(ANSWER);
 
         assertEq(mallory.balance, PRIZE); // Mallory a volé la récompense
-        assertEq(alice.balance, 0);       // Alice n'a rien reçu
+        assertEq(alice.balance, 0); // Alice n'a rien reçu
     }
 }
