@@ -19,19 +19,14 @@ contract SignatureReplayVaultFixed is EIP712 {
         signer = _signer;
     }
 
-    function withdrawWithSignature(
-        address payable to,
-        uint256 amount,
-        uint256 deadline,
-        bytes calldata signature
-    ) external {
+    function withdrawWithSignature(address payable to, uint256 amount, uint256 deadline, bytes calldata signature)
+        external
+    {
         require(to != address(0), "zero address");
         require(block.timestamp <= deadline, "signature expired");
 
         uint256 currentNonce = nonce;
-        bytes32 structHash = keccak256(
-            abi.encode(WITHDRAW_TYPEHASH, to, amount, currentNonce, deadline)
-        );
+        bytes32 structHash = keccak256(abi.encode(WITHDRAW_TYPEHASH, to, amount, currentNonce, deadline));
         bytes32 digest = _hashTypedDataV4(structHash);
         require(ECDSA.recover(digest, signature) == signer, "bad signature");
 
