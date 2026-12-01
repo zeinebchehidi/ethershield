@@ -48,5 +48,5 @@ forge test
 | Access Control | ✅ | ✅ | ✅ | Terminé  |
 | tx.origin | ✅ | ✅ | ✅ | Terminé |
 | Signature Replay | ❌ | ❌ | ❌ | À faire |
-| Front-running / MEV | ❌ | ❌ | ❌ | À faire |
+| Front-running / MEV | ✅ | ✅ | ❌ | À faire |
 | Denial of Service | ✅ | ✅ | ✅ | Terminé |
